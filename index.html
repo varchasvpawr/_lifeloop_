@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#06110e">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("lifeloop-theme")||"dark"}catch(e){}</script>
+<title>LifeLoop AI — Second lives, by design</title><meta name="description" content="A connected reuse community. Discover ideas, create, share, and measure your second-life projects.">
+<link rel="stylesheet" href="/theme.css?v=10">
+<!-- Leaflet styling is loaded on demand when the map opens. -->
+<script src="/app.js?v=10" defer></script>
+</head>
+<body>
+<section class="guest-landing" id="guestLanding">
+  <header class="guest-nav"><a class="brand" href="/"><span class="brand-mark">↻</span><span>life<span class="brand-light">loop</span><small>SECOND LIVES, BY DESIGN</small></span></a><div class="guest-nav-actions"><button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to light theme">☀ <span>Light mode</span></button><a class="button button-outline" href="/login?next=%2F">Sign in / create account</a></div></header>
+  <main class="guest-main">
+    <section class="guest-hero"><div class="guest-copy"><span class="eyebrow"><i class="pulse"></i> A CIRCULAR MAKER COMMUNITY</span><h1>Give everyday things <i>a second life.</i></h1><p>Get a safer next step for waste, discover real reuse projects, and track the things you make.</p><div class="guest-actions"><a class="button button-primary" href="/login?next=%2F">Start with an account <span>↗</span></a><a class="button button-quiet" href="#guestIdeas">Explore ideas ↓</a></div><small class="guest-note">Email code sign-in · No password to remember</small></div><div class="guest-orbit" aria-hidden="true"><div class="guest-ring"></div><div class="guest-recycle">♻</div><span>REUSE</span><span>REPAIR</span><span>RECYCLE</span></div></section>
+    <section class="guest-steps" aria-label="How LifeLoop works"><article><span>01</span><strong>Explore</strong><p>Find reuse and recycling ideas for everyday materials.</p></article><article><span>02</span><strong>Make</strong><p>Browse 70+ DIY ideas and save a build plan.</p></article><article><span>03</span><strong>Share</strong><p>Record a finished project and celebrate progress.</p></article></section>
+    <section class="guest-ideas guest-library-teaser"><div class="guest-section-head"><div><span class="eyebrow">PROJECT LIBRARY</span><h2>Explore 70+ reuse ideas</h2><p class="guest-library-copy">Search the project library, choose materials, and save builds to your account.</p></div><a href="/login?next=%2F" class="button button-outline">Browse project ideas ↗</a></div></section>
+    <section class="guest-trust"><div><span class="eyebrow">YOUR PLACE TO MAKE AN IMPACT</span><h2>Built for curious makers.</h2><p>Find recycling points near you, get help sorting multi-material items, and keep your project history in one account.</p></div><a href="/login?next=%2F" class="button button-primary">Create a free account</a></section>
+  </main>
+  <footer class="guest-footer">LifeLoop AI · Reuse ideas are educational. Check local recycling rules and ask a trusted adult for help with tools.</footer>
+</section>
+<div class="app-shell hidden" id="appShell">
+<aside class="sidebar" id="sidebar">
+  <a class="brand" href="#" data-nav="dashboard"><span class="brand-mark">↻</span><span>life<span class="brand-light">loop</span><small>SECOND LIVES, BY DESIGN</small></span></a>
+  <div class="workspace-label">WORKSPACE</div>
+  <nav class="primary-nav" aria-label="Main navigation">
+    <button class="nav-item active" data-nav="dashboard"><span>⌂</span> Overview</button>
+    <button class="nav-item" data-nav="recyclers"><span>⌖</span> Recycling shops</button>
+    <button class="nav-item" data-nav="ideas"><span>✳</span> Explore ideas</button>
+    <button class="nav-item" data-nav="studio"><span>▤</span> Build studio</button>
+    <button class="nav-item" data-nav="challenges"><span>♧</span> Challenges</button>
+    <button class="nav-item" data-nav="community"><span>⌘</span> Community</button>
+    <button class="nav-item" data-nav="impact"><span>↗</span> My impact</button>
+    <button class="nav-item role-nav hidden" data-nav="mentor"><span>✦</span> Mentor desk</button>
+    <button class="nav-item role-nav hidden" data-nav="organizer"><span>⬡</span> Organizer hub</button>
+  </nav>
+  <div class="sidebar-bottom">
+    <div class="week-card"><span class="week-icon">✦</span><strong>Keep good things<br>in motion.</strong><p>Your next reuse idea starts with one real object.</p><button data-nav="ideas">Browse ideas <span>↗</span></button></div>
+    <button class="profile-button" id="openProfile"><span class="avatar" id="sideAvatar">L</span><span><strong id="sideName">Your account</strong><small id="sideRole">Maker</small></span><span class="more">···</span></button>
+  </div>
+</aside>
+
+<main class="main-area">
+<header class="topbar"><button class="mobile-menu" id="mobileMenu" aria-label="Open navigation">☰</button><div class="crumb"><span>Workspace</span><b>/</b><strong id="pageTitle">Overview</strong></div><div class="top-actions"><span class="live-state"><i></i> Live workspace</span><button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to light theme">☀ <span>Light mode</span></button><button class="icon-button" id="notifications" aria-label="Recent updates">♧</button><span class="top-avatar" id="topAvatar">L</span></div></header>
+<div class="content-wrap">
+  <div class="role-bar"><div><span class="role-label">APP EXPERIENCE</span><span class="role-hint" id="roleHint">Switch between roles approved for this account.</span></div><div class="role-switch" id="roleSwitch" role="group" aria-label="Switch app role"><button class="role-option" data-role="student">◈ <span>Student</span></button><button class="role-option" data-role="mentor">✦ <span>Mentor</span></button><button class="role-option" data-role="organizer">⬡ <span>Organizer</span></button></div></div>
+  <section class="view-section active" data-page="dashboard" hidden>
+    <div class="welcome-row"><div><div class="eyebrow"><span class="pulse"></span> YOUR CIRCULAR WORKSPACE</div><h1 id="welcomeTitle">Make today more <i>circular.</i></h1><p id="welcomeSub">Your projects, progress, and next good idea — in one place.</p></div><button class="button button-primary" data-nav="ideas">＋ Find a project</button></div>
+    <div class="hero-card"><div class="hero-copy"><span class="hero-kicker">PERSONAL RECOMMENDATION</span><h2 id="heroTitle">Your next reuse idea starts here.</h2><p id="heroText">Ideas are drawn from the reusable project library and your saved activity.</p><button class="button button-light" data-nav="ideas">Explore your ideas <span>↗</span></button></div><div class="hero-art" aria-hidden="true"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="hero-object">♻</div><span class="hero-spark spark-one">✳</span><span class="hero-spark spark-two">✧</span></div></div>
+    <div class="section-heading"><div><span class="eyebrow">YOUR LOOP SO FAR</span><h2>Progress with a purpose</h2></div><div class="period-control"><button class="period-button selected" data-period="week">Week</button><button class="period-button" data-period="month">Month</button></div></div>
+    <div class="stats-grid"><article class="stat-card"><span class="stat-icon peach">✳</span><span class="stat-label">PROJECTS MADE</span><strong id="statProjects">—</strong><small id="statProjectNote">Completed projects</small></article><article class="stat-card"><span class="stat-icon yellow">✦</span><span class="stat-label">LIFEPOINTS</span><strong id="statPoints">—</strong><small>Verified challenge rewards</small></article><article class="stat-card"><span class="stat-icon lavender">↗</span><span class="stat-label">MATERIAL IN USE</span><strong id="statWeight">—</strong><small>Estimate from completed projects</small></article></div>
+    <div class="dashboard-grid"><article class="panel chart-panel"><div class="panel-head"><div><span class="eyebrow">COMPLETED PROJECTS</span><h3 id="chartHeading">Your weekly activity</h3></div><span class="chart-legend"><i></i> Completions</span></div><div class="chart-wrap" id="activityChart" aria-label="Project completion chart"></div></article><article class="panel badge-panel"><div class="panel-head"><div><span class="eyebrow">YOUR MILESTONES</span><h3>Badges earned</h3></div><span class="badge-total" id="badgeTotal">0</span></div><div id="badgeList" class="badge-list"></div></article></div>
+    <div class="dashboard-grid dashboard-bottom"><article class="panel activity-panel"><div class="panel-head"><div><span class="eyebrow">RECENT ACTIVITY</span><h3>Your latest loop</h3></div><button class="text-link" data-nav="impact">Full report ↗</button></div><div id="activityList" class="activity-list"></div></article><article class="panel recommendations-panel"><div class="panel-head"><div><span class="eyebrow">FOR YOUR NEXT BUILD</span><h3>Idea signals</h3></div><button class="text-link" data-nav="ideas">Browse ↗</button></div><div id="recommendationList"></div></article></div>
+    <div class="footer-note">LifeLoop AI · Reuse, made visible. <span>Impact estimates use documented per-item mass assumptions.</span></div>
+  </section>
+
+  <section class="view-section" data-page="recyclers" hidden>
+    <div class="page-intro"><div class="eyebrow">LOCAL RECYCLING DIRECTORY</div><h1>Find a good <i>next stop.</i></h1><p>Search nearby recycling points on a live map, or use the shop portal to submit public business details for review.</p></div>
+    <div class="recycler-tabs" role="tablist" aria-label="Recycler directory modes"><button class="recycler-tab selected" data-recycler-mode="find" role="tab">Find a shop</button><button class="recycler-tab" data-recycler-mode="shop" role="tab">Shop portal</button></div>
+    <div id="recyclerFindPanel" class="recycler-layout">
+      <aside class="panel recycler-search-panel"><span class="eyebrow">NEARBY SEARCH</span><h2>Recycling shops near you</h2><p>LifeLoop asks for location only after you tap the button. Your coordinates are used for this search and are not saved.</p><label class="filter-field">SEARCH RADIUS<select id="recyclerRadius"><option value="3000">3 km</option><option value="5000">5 km</option><option value="10000" selected>10 km</option><option value="20000">20 km</option></select></label><button class="button button-primary full" id="findNearMe">⌖ Find near me</button><small class="safety-small">The directory may not show every location. Call ahead to confirm hours and accepted materials.</small><div class="map-attribution">Map tiles © OpenStreetMap contributors</div></aside>
+      <div class="recycler-results-area"><div id="recyclerMap" class="recycler-map" aria-label="Map of nearby recycling shops"></div><div id="recyclerStatus" class="empty-state"><strong>Choose Find near me</strong><p>Location access begins only after your tap.</p></div><div id="recyclerResults" class="recycler-results"></div></div>
+    </div>
+    <div id="recyclerShopPanel" class="panel recycler-shop-panel hidden">
+      <div class="shop-portal-heading"><div><span class="eyebrow">SHOP PARTNER PORTAL</span><h2>Submit a recycling business</h2><p>Only a shop owner or staff member should submit business contact details. Do not enter a home address or personal phone number. New listings stay private until an organizer reviews them.</p></div><div class="shop-portal-badge">REVIEWED DIRECTORY</div></div>
+      <form id="shopListingForm" class="shop-listing-form">
+        <label>SHOP NAME<input name="name" required maxlength="120" placeholder="Public business name"></label><label>RECYCLING TYPE<input name="category" required maxlength="80" placeholder="e.g. E-waste collection"></label>
+        <label class="shop-wide">PUBLIC BUSINESS ADDRESS<input name="address" required maxlength="240" placeholder="Shop's public address"></label>
+        <label>PUBLIC PHONE<input name="phone" maxlength="60" placeholder="Business phone, if available"></label><label>WEBSITE<input name="website" type="url" maxlength="180" placeholder="https://…"></label>
+        <label>OPENING HOURS<input name="opening_hours" maxlength="120" placeholder="e.g. Mon–Sat 10:00–18:00"></label><label>ACCEPTED MATERIALS<input name="accepted_materials" maxlength="240" placeholder="Only list confirmed materials"></label>
+        <div class="shop-wide shop-location"><button type="button" class="button button-outline" id="setShopLocation">⌖ Pin this shop from this device</button><span id="shopLocationStatus">Shop map pin not set</span></div>
+        <input type="hidden" name="lat"><input type="hidden" name="lng"><button class="button button-primary shop-wide">Send for review</button>
+      </form><div id="shopListingStatus" class="shop-listing-status"></div>
+      <div id="shopReviewPanel" class="panel shop-review-queue hidden"><div class="panel-head"><div><span class="eyebrow">ORGANIZER INTERFACE</span><h3>Pending shop listings</h3></div><button class="text-link" id="refreshShopReviews">↻ Refresh</button></div><div id="shopReviewList"></div></div>
+    </div>
+  </section>
+
+  <section class="view-section" data-page="ideas" hidden>
+    <div class="page-intro"><div class="eyebrow">EXPLORE IDEAS</div><h1>Find a fresh <i>second life.</i></h1><p>Search the real project library, narrow by category, and keep favourites in your account.</p></div>
+    <div class="filter-bar panel"><label class="search-field"><span>⌕</span><input id="ideaSearch" type="search" placeholder="Search ideas or materials…" autocomplete="off"></label><label class="filter-field">CATEGORY<select id="ideaCategory"><option value="">All categories</option></select></label><label class="filter-field">SORT BY<select id="ideaSort"><option value="recent">Recently added</option><option value="budget">Lowest budget</option><option value="difficulty">Difficulty</option></select></label><button class="button button-outline" id="savedOnly">♡ Saved ideas</button><button class="button button-outline" id="ideaRandom">⤨ Surprise me</button></div>
+    <div class="ideas-heading"><div><span class="eyebrow" id="ideasCount">PROJECT LIBRARY</span><h2>Ideas to make your own</h2></div><span class="database-tag">DATABASE CATALOG</span></div><div id="ideaGrid" class="idea-grid"></div>
+    <div class="footer-note">Check the material, tools, and local guidance before building. Adult help is recommended for cutting, heat, or small pieces.</div>
+  </section>
+
+  <section class="view-section" data-page="studio" hidden>
+    <div class="page-intro page-intro-row"><div><div class="eyebrow">BUILD STUDIO</div><h1>Keep your ideas <i>moving.</i></h1><p>Create, edit, track, and finish projects saved to your account.</p></div><button class="button button-primary" id="newProject">＋ New project</button></div>
+    <div class="studio-summary"><span id="projectSummary">Loading saved projects…</span><select id="projectStatusFilter"><option value="">All statuses</option><option value="idea">Idea</option><option value="in_progress">In progress</option><option value="completed">Completed</option></select></div><div class="project-grid" id="projectGrid"></div>
+  </section>
+
+  <section class="view-section" data-page="challenges" hidden>
+    <div class="page-intro"><div class="eyebrow">COMMUNITY CHALLENGES</div><h1>Put your ideas <i>in motion.</i></h1><p>Join a prompt, track your progress, submit a completed project, and wait for organizer verification before points are awarded.</p></div>
+    <div id="organizerChallengeForm" class="panel organizer-form hidden"><div class="panel-head"><div><span class="eyebrow">ORGANIZER TOOL</span><h3>Create a challenge</h3></div></div><form id="challengeCreateForm" class="inline-form"><input name="title" placeholder="Challenge title" required maxlength="100"><input name="category" placeholder="Category" maxlength="40"><input name="points" type="number" min="1" max="1000" placeholder="Points" required><input name="ends_at" type="date"><textarea name="description" placeholder="What should makers do?" required minlength="10"></textarea><button class="button button-primary">Publish challenge</button></form></div>
+    <div class="challenge-layout"><div><div class="section-heading"><div><span class="eyebrow">ACTIVE PROMPTS</span><h2>Choose your challenge</h2></div></div><div class="challenge-grid" id="challengeGrid"></div></div><aside class="panel leaderboard-panel"><div class="panel-head"><div><span class="eyebrow">VERIFIED PROGRESS</span><h3>LifeLoop board</h3></div><span class="live-tag">LIVE</span></div><div id="leaderboard" class="leaderboard"></div><div class="leader-note">Points are awarded only after an organizer verifies a submission.</div></aside></div>
+    <div id="verificationPanel" class="panel verification-panel hidden"><div class="panel-head"><div><span class="eyebrow">REVIEW QUEUE</span><h3>Challenge submissions</h3></div><button class="text-link" data-nav="mentor">Mentor feedback ↗</button></div><div id="verificationList"></div></div>
+  </section>
+
+  <section class="view-section" data-page="community" hidden>
+    <div class="page-intro"><div class="eyebrow">LIFELOOP COMMUNITY</div><h1>Good ideas <i>travel.</i></h1><p>Share a real project, add photos, cheer for makers, and leave kind comments.</p></div>
+    <div class="community-layout"><div class="panel composer"><div class="panel-head"><div><span class="eyebrow">SHARE A MAKING MOMENT</span><h3>New community post</h3></div><span class="post-icon">＋</span></div><form id="postForm"><label class="field-label">TITLE<input name="title" placeholder="What did you make?" required maxlength="120"></label><label class="field-label">STORY<textarea name="body" placeholder="Share the material, steps, or a maker tip…" required minlength="5" maxlength="1800"></textarea></label><label class="field-label">MATERIAL<input name="material" placeholder="e.g. Cardboard and paper"></label><label class="upload-inline">＋ Add a project photo<input name="image" type="file" accept="image/jpeg,image/png,image/webp"></label><img id="postPreview" class="post-preview hidden" alt="Selected project preview"><button class="button button-primary full">Share with the community <span>↗</span></button></form><p class="safety-small">Keep names, home addresses, school details, and phone numbers out of public posts. Meet for exchanges with a trusted adult.</p></div><div><div class="community-feed-head"><div><span class="eyebrow">LATEST SHARES</span><h2>Community feed</h2></div><button class="text-link" id="refreshCommunity">↻ Refresh</button></div><div id="communityFeed" class="community-feed"></div></div></div>
+  </section>
+
+  <section class="view-section" data-page="impact" hidden>
+    <div class="page-intro"><div class="eyebrow">MY IMPACT</div><h1>Progress you can <i>see.</i></h1><p>Counts are calculated from completed projects recorded on your account.</p></div>
+    <div class="impact-toolbar"><div class="period-control"><button class="impact-period selected" data-period="week">This week</button><button class="impact-period" data-period="month">This month</button><button class="impact-period" data-period="all">All time</button></div><div class="report-actions"><button class="button button-outline" id="downloadReport">↓ Download report</button></div></div>
+    <div class="impact-stats"><article class="impact-stat"><span>↻</span><small>COMPLETED PROJECTS</small><strong id="impactProjects">—</strong><p>From saved project records.</p></article><article class="impact-stat"><span>✳</span><small>ESTIMATED MATERIAL KEPT IN USE</small><strong id="impactWeight">—</strong><p>Approximate mass from completed projects.</p></article><article class="impact-stat"><span>↗</span><small>AVOIDED EMISSIONS</small><strong id="impactCO2">Not calculated</strong><p>We do not claim CO₂ savings without verified local factors.</p></article></div>
+    <div class="panel impact-chart-panel"><div class="panel-head"><div><span class="eyebrow">YOUR REUSE OVER TIME</span><h3 id="impactChartHeading">Project and material trend</h3></div><span class="chart-legend"><i></i> Reused grams</span></div><div id="impactChart" class="chart-wrap"></div></div>
+    <div class="panel methodology"><div><span class="eyebrow">HOW THIS ESTIMATE WORKS</span><h3>Transparent by design</h3><p id="methodologyText">Loading the calculation notes…</p></div><button class="text-link" id="showImpactDetails">View completed items</button></div><div class="panel impact-records hidden" id="impactRecords"></div>
+  </section>
+
+  <section class="view-section" data-page="mentor" hidden>
+    <div class="page-intro"><div class="eyebrow">MENTOR DESK</div><h1>Make room for <i>good ideas.</i></h1><p>Review submitted projects and leave useful feedback. Mentors cannot award points or change member roles.</p></div><div class="mentor-summary panel"><span class="mentor-symbol">✦</span><div><strong>Helpful feedback, safer projects.</strong><p>Encourage clear steps and safe material choices. Organizers handle final challenge verification.</p></div></div><div class="review-grid" id="mentorReviewList"></div>
+  </section>
+
+  <section class="view-section" data-page="organizer" hidden>
+    <div class="page-intro"><div class="eyebrow">ORGANIZER HUB</div><h1>Keep the whole loop <i>healthy.</i></h1><p>Manage prompts, review community submissions, and verify challenge completion.</p></div><div class="organizer-shortcuts"><button class="panel shortcut-card" data-nav="challenges"><span>♧</span><strong>Challenge manager</strong><small>Create or edit active prompts</small></button><button class="panel shortcut-card" data-nav="community"><span>⌘</span><strong>Community board</strong><small>Review, like, and moderate posts</small></button><button class="panel shortcut-card" data-nav="mentor"><span>✦</span><strong>Review queue</strong><small>Coordinate feedback and verification</small></button></div><div class="panel verification-panel"><div class="panel-head"><div><span class="eyebrow">AWARD POINTS ONLY AFTER REVIEW</span><h3>Pending verifications</h3></div><button class="text-link" data-nav="challenges">Open challenges ↗</button></div><div id="organizerReviewList"></div></div></section>
+
+  <div class="footer-note">LifeLoop AI · Connected, persistent, and built for second lives. <a href="/operator.html">Owner role approvals ↗</a></div>
+</div>
+</main>
+</div>
+
+<dialog id="appDialog" class="app-dialog"><form method="dialog" class="dialog-close-row"><button aria-label="Close dialog">×</button></form><div id="dialogContent"></div></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="/__hatchable/events.js"></script>
+</body></html>
