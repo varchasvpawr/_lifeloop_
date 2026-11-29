@@ -1,17 +1,19 @@
-# LifeLoop AI
+# LifeLoop AI — Vercel edition
 
-A student-first circular creativity platform: scan everyday waste, discover safe reuse ideas, build with guided steps, join community challenges, exchange materials, and track estimated impact.
+This is a Vercel-port of the supplied Hatchable project. The original project used Hatchable-managed auth, database, storage, AI, and realtime. This port replaces those server integrations with Supabase (Auth, Postgres, Storage) and OpenAI. Realtime notifications are disabled; refresh-based updates remain available.
 
-This folder is a complete Hatchable project. Everything the app needs is in these files: pages, API routes, database migrations, seed data, and the hatchable.toml manifest that declares the services and keys it uses.
+## Required setup before deployment
+1. Create a Supabase project.
+2. In Supabase SQL Editor, run `migrations/0001_core.sql`, then `0002_catalog.sql`, then `0003_dynamic_features.sql`, then `seed.sql`.
+3. Create a **private** Storage bucket named `lifeloop`.
+4. In Vercel → Project → Settings → Environment Variables, set `DATABASE_URL` (Supabase Postgres connection string), `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_STORAGE_BUCKET=lifeloop`, and `OPENAI_API_KEY`.
+5. Set the Supabase Auth Site URL to your Vercel domain and add that domain to the allowed redirect URLs. Enable Email OTP in Supabase Auth.
+6. Upload this folder/ZIP to Vercel with the project root set to this folder. Redeploy after setting variables.
 
-## Run your own copy
+`SUPABASE_SERVICE_ROLE_KEY` is server-only. Never put it in public files or expose it to the browser.
 
-1. Go to https://hatchable.com/deploy
-2. Bring this folder as a .zip, or point the importer at a Git repository that contains it
-3. Your copy gets its own database, its own URL, and connects to your own keys
-
-## About Hatchable
-
-Hatchable is where AI-built apps go live. Connect the AI you already use and it can build, deploy, and run apps like this one for you.
-
-Built on Hatchable. https://hatchable.com
+## Notes
+- API routes require a valid Supabase bearer token.
+- AI features require `OPENAI_API_KEY`; without it, the rest of the app can still run but AI classification/assistant functions will be unavailable.
+- Supabase SQL migrations must be applied manually. Vercel does not create a database automatically.
+- The original Hatchable realtime service is replaced with a no-op adapter; UI data refreshes when users navigate or refresh.

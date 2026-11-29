@@ -1,0 +1,22 @@
+{
+  "name": "lifeloop-ai-vercel",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "vercel dev",
+    "build": "node scripts/check-env.js"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.57.0",
+    "formidable": "^3.5.4",
+    "openai": "^5.20.0",
+    "pg": "^8.16.3"
+  },
+  "devDependencies": {
+    "vercel": "^48.1.0"
+  }
+}
